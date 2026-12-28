@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKFACEIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0e10;--bg2:#151517;--bg3:#1a1a1d;--bg4:#222226;--bg5:#2a2a2e;
+  --line:#2c2c30;--line2:#3a3a40;
+  --txt:#f0f0f2;--muted:#9a9aa3;--dim:#6b6b75;
+  --orange:#ff5500;--orange2:#ff6a1a;--orange-dim:rgba(255,85,0,.14);
+  --green:#3dd68c;--green-dim:rgba(61,214,140,.14);
+  --red:#ff5c5c;--red-dim:rgba(255,92,92,.14);
+  --blue:#4c8dff;--blue-dim:rgba(76,141,255,.14);
+  --yellow:#f5c542;
+  --r:6px;--rl:10px;--hh:56px;
+  --font:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;height:var(--hh);background:rgba(14,14,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;height:100%;gap:20px}
+.logo{display:flex;align-items:center;gap:0;font-weight:800;font-size:1.15rem;letter-spacing:-.03em}
+.logo-sk{background:var(--orange);color:#fff;padding:3px 7px;border-radius:3px;font-size:.8rem;margin-right:5px}
+.logo-text{color:var(--txt)}
+.nav{display:flex;gap:2px;margin-right:auto}
+.nav-link{padding:7px 12px;border-radius:var(--r);font-size:.84rem;font-weight:600;color:var(--muted);transition:.12s}
+.nav-link:hover{color:var(--txt);background:var(--bg4)}
+.nav-link.active{color:var(--txt);background:var(--bg4)}
+.online-badge{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);padding:4px 10px;background:var(--bg3);border:1px solid var(--line);border-radius:999px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.online-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.mobile-btn{display:none;flex-direction:column;gap:4px;padding:8px;margin-left:auto}
+.mobile-btn span{display:block;width:20px;height:2px;background:var(--txt);border-radius:1px}
+.mobile-nav{display:none;position:fixed;top:var(--hh);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px 16px;flex-direction:column;gap:2px;z-index:99}
+.mobile-nav.open{display:flex}
+.conn-banner{background:#2a1808;border-bottom:1px solid #4a2a10;color:var(--yellow);text-align:center;padding:7px;font-size:.8rem;display:none}
+.conn-banner.show{display:block}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:var(--r);font-size:.84rem;font-weight:700;transition:.12s;white-space:nowrap}
+.btn-primary{background:var(--orange);color:#fff}.btn-primary:hover{background:var(--orange2)}
+.btn-ghost{color:var(--muted)}.btn-ghost:hover{color:var(--txt);background:var(--bg4)}
+.btn-outline{border:1px solid var(--line2);color:var(--txt)}.btn-outline:hover{border-color:var(--muted);background:var(--bg4)}
+.btn-lg{padding:11px 22px;font-size:.95rem}
+.btn-sm{padding:5px 10px;font-size:.78rem}
+.btn-ok{background:var(--green);color:#0a0a0a}.btn-ok:hover{filter:brightness(1.08)}
+.btn-block{width:100%}
+
+/* USER CHIP */
+.user-wrap{position:relative}
+.user-chip{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.user-chip:hover{border-color:var(--line2)}
+.user-chip-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#cc4400);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.65rem}
+.user-chip-name{font-size:.82rem;font-weight:600;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-menu{position:absolute;top:calc(100% + 6px);right:0;background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);min-width:170px;padding:6px;z-index:110;display:none;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.user-menu.open{display:block}
+.user-menu-item{display:block;width:100%;padding:8px 12px;border-radius:var(--r);font-size:.84rem;font-weight:500;text-align:left}
+.user-menu-item:hover{background:var(--bg4)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - var(--hh))}
+.page.active{display:block}
+
+/* HERO */
+.hero{padding:48px 0 56px;background:
+  radial-gradient(ellipse 70% 60% at 70% 0%,rgba(255,85,0,.11),transparent 55%),
+  radial-gradient(ellipse 40% 40% at 10% 80%,rgba(255,85,0,.05),transparent),
+  var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--orange-dim);color:var(--orange);font-size:.72rem;font-weight:700;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,4.5vw,2.85rem);font-weight:800;line-height:1.12;letter-spacing:-.04em;margin-bottom:12px}
+.hero h1 span{color:var(--orange)}
+.hero-desc{color:var(--muted);font-size:1rem;max-width:440px;margin-bottom:22px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.hero-stats{display:flex;gap:28px}
+.hs-val{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.hs-lbl{font-size:.75rem;color:var(--dim);font-weight:500}
+
+/* LEVEL CARD */
+.lvl-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.lvl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.lvl-badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:linear-gradient(145deg,var(--orange),#cc3d00);font-weight:800;font-size:1.1rem;color:#fff;box-shadow:0 4px 16px rgba(255,85,0,.35)}
+.lvl-meta{text-align:right}
+.lvl-meta .elo{font-weight:800;font-size:1.05rem}
+.lvl-meta .sub{font-size:.75rem;color:var(--muted)}
+.lvl-bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.lvl-fill{height:100%;background:linear-gradient(90deg,var(--orange),#ff8a3d);border-radius:3px}
+.lvl-xp{display:flex;justify-content:space-between;font-size:.75rem;color:var(--dim);margin-bottom:16px}
+.lvl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.lvl-stats div{text-align:center}
+.lvl-stats strong{display:block;font-size:1.05rem;font-weight:800}
+.lvl-stats span{font-size:.7rem;color:var(--dim)}
+
+/* SECTIONS */
+.section{padding:40px 0}
+.section-dark{background:var(--bg2)}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.sec-head .link{color:var(--orange);font-size:.84rem;font-weight:600;cursor:pointer}
+.sec-head .link:hover{text-decoration:underline}
+.tabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:var(--r);border:1px solid var(--line)}
+.tab{padding:5px 12px;border-radius:4px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.tab.active,.tab:hover{background:var(--bg4);color:var(--txt)}
+
+/* MATCH CARDS */
+.matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.match-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);padding:12px 14px;transition:.12s}
+.match-card:hover{border-color:var(--line2);background:var(--bg4)}
+.match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.match-map{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.live-tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;color:var(--red);letter-spacing:.04em}
+.live-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.match-body{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-team{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.m-team.right{flex-direction:row-reverse;text-align:right}
+.m-av{width:30px;height:30px;border-radius:6px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.7rem;color:var(--muted);flex-shrink:0}
+.m-name{font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-score{display:flex;align-items:center;gap:6px;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.m-score .sep{color:var(--dim);font-weight:500;font-size:1rem}
+
+/* TABLE */
+.table-box{border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;background:var(--bg3)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{text-align:left;padding:10px 14px;color:var(--dim);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;background:var(--bg2);border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg4)}
+.p-cell{display:flex;align-items:center;gap:10px}
+.p-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3a3a42,#1e1e22);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:var(--muted)}
+.p-name{font-weight:700}
+.lvl-pill{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:4px;font-size:.7rem;font-weight:800;background:var(--orange-dim);color:var(--orange)}
+.elo-num{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.feat{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);padding:18px;transition:.12s}
+.feat:hover{border-color:var(--line2)}
+.feat-ic{width:36px;height:36px;border-radius:8px;background:var(--orange-dim);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px;font-weight:800}
+.feat h3{font-size:.92rem;font-weight:700;margin-bottom:5px}
+.feat p{font-size:.82rem;color:var(--muted);line-height:1.4}
+
+/* TOURNAMENTS */
+.tour-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tour-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;transition:.12s}
+.tour-card:hover{border-color:var(--line2)}
+.tour-banner{height:64px;background:linear-gradient(135deg,#1a1210,#2a1a10);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;letter-spacing:.08em;color:var(--orange);text-transform:uppercase}
+.tour-body{padding:12px 14px}
+.tour-body h3{font-size:.9rem;font-weight:700;margin-bottom:6px}
+.tour-meta{display:flex;gap:12px;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.tour-prize{font-weight:700;color:var(--yellow);font-size:.85rem}
+
+/* CTA */
+.cta{padding:56px 0;text-align:center;background:radial-gradient(ellipse 50% 80% at 50% 100%,rgba(255,85,0,.08),transparent),var(--bg)}
+.cta h2{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.cta p{color:var(--muted);margin-bottom:18px}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--line);padding:36px 0 0;background:var(--bg2)}
+.footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:28px}
+.footer-brand p{color:var(--muted);font-size:.82rem;margin-top:10px;max-width:220px}
+.footer-cols{display:flex;gap:40px;flex-wrap:wrap}
+.footer-cols h4{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:10px}
+.footer-cols a{display:block;color:var(--muted);font-size:.84rem;margin-bottom:6px;cursor:pointer}
+.footer-cols a:hover{color:var(--txt)}
+.footer-bot{border-top:1px solid var(--line);padding:14px 0;font-size:.75rem;color:var(--dim)}
+
+/* ===== PLAY ===== */
+.play-wrap{padding:24px 0 48px}
+.play-grid{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.panel{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl)}
+.panel-pad{padding:20px}
+.play-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.play-title h1{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.play-title span{font-size:.8rem;color:var(--muted)}
+.mode-row{display:flex;gap:6px;margin-bottom:24px}
+.mode-btn{flex:1;padding:10px;border-radius:var(--r);font-size:.82rem;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);transition:.12s}
+.mode-btn.active,.mode-btn:hover{color:var(--txt);border-color:var(--orange);background:var(--orange-dim)}
+.queue-box{text-align:center;padding:36px 16px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.queue-box .ic{font-size:2.4rem;margin-bottom:10px}
+.queue-box p{font-weight:700;margin-bottom:14px}
+.spinner{width:40px;height:40px;border:3px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.q-time{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.q-hint{color:var(--muted);font-size:.8rem;font-weight:500!important}
+.found-check{width:48px;height:48px;border-radius:50%;background:var(--green-dim);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;margin-bottom:10px}
+.found-map{color:var(--orange);font-weight:800;font-size:1rem}
+.accept-track{width:100%;max-width:200px;height:5px;background:var(--bg);border-radius:3px;overflow:hidden;margin:12px 0 6px}
+.accept-fill{height:100%;width:100%;background:var(--orange);transition:width .1s linear}
+.party-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.party-block h3{font-size:.88rem;font-weight:700;margin-bottom:10px}
+.party-block h3 span{color:var(--muted);font-weight:500}
+.party-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.party-slot{width:64px;height:64px;border-radius:var(--r);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;color:var(--dim);gap:3px}
+.party-slot.filled{border-style:solid;background:var(--bg);color:var(--txt);border-color:var(--line)}
+.party-slot .av{width:24px;height:24px;border-radius:50%;background:var(--orange-dim);color:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.6rem}
+.party-slot .you{font-size:.58rem;color:var(--orange);font-weight:700}
+.party-slot.empty{font-size:1.2rem;cursor:pointer}
+.party-slot.empty:hover{border-color:var(--muted);color:var(--muted)}
+.settings-side{position:sticky;top:calc(var(--hh) + 12px)}
+.settings-side h2{font-size:1rem;font-weight:800;margin-bottom:14px}
+.sg{margin-bottom:14px}
+.sg>label{display:block;font-size:.72rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.select{width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--txt);font-size:.84rem}
+.select:focus{outline:none;border-color:var(--orange)}
+.map-list{display:flex;flex-direction:column;gap:4px}
+.map-list label{display:flex;align-items:center;gap:8px;font-size:.84rem;cursor:pointer;padding:3px 0;color:var(--txt)}
+.map-list input{accent-color:var(--orange)}
+.map-list.map-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.map-card{position:relative;display:block!important;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg3);padding:0!important;min-width:0;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
+.map-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.map-card input{position:absolute;opacity:0;pointer-events:none}
+.map-card-image{display:block;width:100%;height:112px;background-image:url('/maps-all.webp');background-size:400% 400%;background-repeat:no-repeat}
+.map-card img{display:block;width:100%;height:112px;object-fit:cover}
+.map-card-name{display:block;padding:9px 10px;font-size:.9rem;font-weight:800;color:var(--txt);background:linear-gradient(180deg,rgba(0,0,0,.84),rgba(0,0,0,.96))}
+.map-card-selected{display:none;position:absolute;top:8px;right:8px;padding:5px 8px;border-radius:4px;background:var(--orange);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.03em}
+.map-card:has(input:checked){border:2px solid var(--orange);box-shadow:0 0 0 2px rgba(255,106,0,.18)}
+.map-card:has(input:checked) .map-card-selected{display:block}
+.map-list.map-card-grid-1v1{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.map-list.map-card-grid-1v1 .map-card-image{height:150px}
+.map-list.map-card-grid-1v1 .map-card img{height:150px}
+@media(max-width:900px){.map-list.map-card-grid-1v1{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.map-list.map-card-grid,.map-list.map-card-grid-1v1{grid-template-columns:repeat(2,minmax(0,1fr))}.map-card img,.map-card-image{height:100px}}
+.toggle-row{display:flex;align-items:center;gap:8px;font-size:.84rem;cursor:pointer}
+.toggle-row input{accent-color:var(--orange);width:14px;height:14px}
+
+/* ===== PROFILE ===== */
+.profile-wrap{padding:24px 0 48px}
+.prof-head{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);padding:20px;margin-bottom:14px}
+.prof-av-wrap{position:relative}
+.prof-av{width:80px;height:80px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#2a2a32,#16161a);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:var(--muted)}
+.prof-av img{width:100%;height:100%;object-fit:cover;display:block}.prof-lvl{position:absolute;bottom:-4px;right:-4px;width:24px;height:24px;background:var(--orange);color:#fff;border-radius:5px;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg3)}
+.prof-info h1{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.prof-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.elo-tag{background:var(--orange-dim);color:var(--orange);padding:3px 9px;border-radius:4px;font-weight:800;font-size:.8rem}
+.meta-t{color:var(--muted);font-size:.84rem}
+.prof-actions{display:flex;gap:8px}
+.prof-side-lvl{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;min-width:150px;text-align:center}
+.prof-side-lvl .t{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.prof-side-lvl .b{font-size:1.2rem;font-weight:800;color:var(--orange);margin:4px 0 8px}
+.stats-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.stat-box{background:var(--bg3);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.stat-box .n{font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+.stat-box .l{font-size:.68rem;color:var(--dim);margin-top:2px}
+.prof-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-size:.9rem;font-weight:700}
+.mh-row{display:grid;grid-template-columns:48px 1fr 64px 56px;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.84rem}
+.mh-row:last-child{border-bottom:none}.mh-row:hover{background:var(--bg4)}
+.res{font-weight:800;font-size:.7rem;padding:2px 6px;border-radius:3px;text-align:center}
+.res.w{background:var(--green-dim);color:var(--green)}
+.res.l{background:var(--red-dim);color:var(--red)}
+.mh-map{font-weight:600}
+.mh-sc{color:var(--muted);font-size:.8rem}
+.mh-kd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.map-row{display:grid;grid-template-columns:96px 1fr 40px 36px;gap:8px;align-items:center;padding:8px 14px;font-size:.84rem}
+.map-row:hover{background:var(--bg4)}
+.map-n{font-weight:700}
+.map-track{height:4px;background:var(--bg);border-radius:2px;overflow:hidden}
+.map-fill{height:100%;background:var(--orange);border-radius:2px}
+.map-wr{text-align:right;font-weight:700;font-size:.8rem}
+.map-g{text-align:right;color:var(--dim);font-size:.75rem}
+.form-row{display:flex;gap:4px;padding:14px;flex-wrap:wrap}
+.form-d{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800}
+.form-d.w{background:var(--green-dim);color:var(--green)}
+.form-d.l{background:var(--red-dim);color:var(--red)}
+
+/* ===== LOBBY ===== */
+.lobby-wrap{padding:20px 0 40px}
+.lobby-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.lobby-top h1{font-size:1.25rem;font-weight:800}
+.lobby-info{display:flex;align-items:center;gap:12px}
+.lobby-map{font-size:1rem;font-weight:800;color:var(--orange)}
+.lobby-mode{font-size:.75rem;color:var(--muted);background:var(--bg3);padding:3px 9px;border-radius:4px;border:1px solid var(--line);font-weight:600}
+.lobby-timer{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.lobby-timer.warn{color:var(--yellow)}.lobby-timer.urgent{color:var(--red)}
+.lobby-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-bottom:14px}
+.team-col{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden}
+.team-hd{padding:10px 14px;font-weight:800;font-size:.82rem;display:flex;justify-content:space-between}
+.team-col.a .team-hd{background:var(--blue-dim);color:var(--blue)}
+.team-col.b .team-hd{background:var(--red-dim);color:var(--red)}
+.lobby-vs{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:var(--dim)}
+.l-slot{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.l-slot:last-child{border-bottom:none}
+.l-slot:hover{background:var(--bg4)}
+.l-av{width:32px;height:32px;border-radius:7px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;color:var(--muted);flex-shrink:0}
+.l-av.rdy{border-color:var(--green);color:var(--green)}
+.l-info{flex:1;min-width:0}
+.l-name{font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l-elo{font-size:.72rem;color:var(--dim)}
+.l-st{font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:3px}
+.l-st.rdy{background:var(--green-dim);color:var(--green)}
+.l-st.wait{background:rgba(154,154,163,.12);color:var(--muted)}
+.l-st.you{background:var(--orange-dim);color:var(--orange)}
+.lobby-bot{display:grid;grid-template-columns:1fr 280px;gap:12px}
+.chat-box{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);display:flex;flex-direction:column;height:260px}
+.chat-hd{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:.85rem}
+.chat-msgs{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.chat-msg{font-size:.82rem}
+.chat-msg .u{font-weight:700;color:var(--orange);margin-right:5px}
+.chat-msg .sys{color:var(--dim);font-style:italic}
+.chat-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.chat-in input{flex:1;padding:7px 10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--txt);font-size:.84rem}
+.chat-in input:focus{outline:none;border-color:var(--orange)}
+.lobby-act{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);padding:16px;display:flex;flex-direction:column;gap:10px}
+.ready-lbl{text-align:center;font-size:.84rem;color:var(--muted)}
+.ready-lbl strong{color:var(--txt)}
+.lobby-hint{font-size:.78rem;color:var(--dim);text-align:center}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.18s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--bg3);border:1px solid var(--line);border-radius:var(--rl);width:100%;max-width:380px;padding:24px;transform:translateY(10px);transition:.18s;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.modal-overlay.open .modal{transform:none}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-hd h2{font-size:1.2rem;font-weight:800}
+.modal-x{font-size:1.3rem;color:var(--muted);padding:2px 8px;border-radius:var(--r);cursor:pointer}
+.modal-x:hover{color:var(--txt);background:var(--bg4)}
+.auth-tabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:var(--r);margin-bottom:16px;border:1px solid var(--line)}
+.auth-tab{flex:1;padding:7px;border-radius:4px;font-size:.84rem;font-weight:700;color:var(--muted);text-align:center}
+.auth-tab.active{background:var(--bg4);color:var(--txt)}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.72rem;font-weight:600;color:var(--dim);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.fg input{width:100%;padding:9px 11px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--txt);font-size:.9rem}
+.fg input:focus{outline:none;border-color:var(--orange)}
+.ferr{color:var(--red);font-size:.75rem;margin-top:3px;display:none}
+.ferr.show{display:block}
+.fsucc{color:var(--green);font-size:.82rem;text-align:center;margin-bottom:10px;display:none}
+.fsucc.show{display:block}
+.auth-sub{width:100%;margin-top:6px}
+.auth-ft{text-align:center;margin-top:14px;font-size:.82rem;color:var(--muted)}
+.auth-ft span{color:var(--orange);cursor:pointer;font-weight:700}
+.auth-ft span:hover{text-decoration:underline}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}.nav{display:none}.header-actions .btn-ghost,.header-actions .btn-primary{display:none}
+  .mobile-btn{display:flex}.play-grid{grid-template-columns:1fr}.settings-side{position:static}
+  .prof-head{grid-template-columns:1fr;text-align:center}.prof-av-wrap{margin:0 auto}.prof-actions{justify-content:center}.prof-side-lvl{margin:0 auto}
+  .stats-strip{grid-template-columns:repeat(3,1fr)}.prof-cols{grid-template-columns:1fr}
+  .lobby-teams{grid-template-columns:1fr}.lobby-vs{padding:6px 0}.lobby-bot{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-stats{flex-wrap:wrap;gap:16px}.matches-grid{grid-template-columns:1fr}.mode-row{flex-direction:column}.stats-strip{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== ANIMATION SYSTEM ===== */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,85,0,.35)}50%{box-shadow:0 0 0 8px rgba(255,85,0,0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes readyPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes matchFound{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes slotIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes chatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes onlinePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.25)}}
+@keyframes ripple{to{transform:scale(2.5);opacity:0}}
+@keyframes btnPress{0%{transform:scale(1)}50%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.page.active{animation:pageIn .28s ease both}
+.hero-grid>div:first-child{animation:fadeUp .5s ease .05s both}
+.hero-grid>div:last-child{animation:scaleIn .45s ease .15s both}
+.lvl-card{animation:floaty 4s ease-in-out infinite}
+.lvl-fill,.map-fill,.lvl-bar .lvl-fill{transform-origin:left;animation:barGrow .7s ease both}
+.match-card,.feat,.tour-card{animation:fadeUp .4s ease both}
+.match-card:nth-child(1){animation-delay:.05s}
+.match-card:nth-child(2){animation-delay:.1s}
+.match-card:nth-child(3){animation-delay:.15s}
+.match-card:nth-child(4){animation-delay:.2s}
+.match-card:nth-child(5){animation-delay:.25s}
+.match-card:nth-child(6){animation-delay:.3s}
+.feat:nth-child(1){animation-delay:.05s}.feat:nth-child(2){animation-delay:.1s}
+.feat:nth-child(3){animation-delay:.15s}.feat:nth-child(4){animation-delay:.2s}
+.feat:nth-child(5){animation-delay:.25s}.feat:nth-child(6){animation-delay:.3s}
+.tour-card:nth-child(1){animation-delay:.05s}.tour-card:nth-child(2){animation-delay:.1s}
+.tour-card:nth-child(3){animation-delay:.15s}.tour-card:nth-child(4){animation-delay:.2s}
+tbody tr{animation:slideRight .3s ease both}
+tbody tr:nth-child(1){animation-delay:.04s}tbody tr:nth-child(2){animation-delay:.08s}
+tbody tr:nth-child(3){animation-delay:.12s}tbody tr:nth-child(4){animation-delay:.16s}
+tbody tr:nth-child(5){animation-delay:.2s}tbody tr:nth-child(6){animation-delay:.24s}
+tbody tr:nth-child(7){animation-delay:.28s}tbody tr:nth-child(8){animation-delay:.32s}
+tbody tr:nth-child(9){animation-delay:.36s}tbody tr:nth-child(10){animation-delay:.4s}
+
+.match-card,.feat,.tour-card,.btn,.panel,.stat-box,.user-chip,.mode-btn,.nav-link{
+  transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease;
+}
+.match-card:hover,.feat:hover,.tour-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn:active{animation:btnPress .15s ease}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary:hover{box-shadow:0 4px 20px rgba(255,85,0,.35)}
+.online-dot.on{animation:onlinePulse 2s ease infinite}
+.live-tag::before{animation:pulse 1.4s infinite}
+.spinner{animation:spin .7s linear infinite}
+.found-check{animation:matchFound .45s cubic-bezier(.2,1.2,.4,1) both}
+#qFound p,#qFound .found-map{animation:fadeUp .35s ease .1s both}
+.lvl-badge{animation:pulseGlow 2.5s ease infinite}
+
+.l-slot{animation:slotIn .3s ease both}
+.l-slot:nth-child(1){animation-delay:.03s}.l-slot:nth-child(2){animation-delay:.06s}
+.l-slot:nth-child(3){animation-delay:.09s}.l-slot:nth-child(4){animation-delay:.12s}
+.l-slot:nth-child(5){animation-delay:.15s}
+.l-st.rdy,.l-av.rdy{animation:readyPop .35s ease}
+.chat-msg{animation:chatIn .2s ease both}
+
+.modal-overlay{transition:opacity .2s ease,visibility .2s ease}
+.modal-overlay.open .modal{animation:scaleIn .25s cubic-bezier(.2,1.1,.4,1) both}
+.stat-box{animation:fadeUp .35s ease both}
+.stat-box:nth-child(1){animation-delay:.05s}.stat-box:nth-child(2){animation-delay:.08s}
+.stat-box:nth-child(3){animation-delay:.11s}.stat-box:nth-child(4){animation-delay:.14s}
+.stat-box:nth-child(5){animation-delay:.17s}.stat-box:nth-child(6){animation-delay:.2s}
+.form-d{animation:scaleIn .25s ease both}
+.form-d:nth-child(odd){animation-delay:.03s}
+
+.party-slot.filled{animation:scaleIn .3s ease both}
+.queue-box #qSearch .spinner{box-shadow:0 0 20px rgba(255,85,0,.15)}
+.lobby-timer.warn{animation:pulse 1s ease infinite}
+.lobby-timer.urgent{animation:pulse .5s ease infinite;color:var(--red)}
+
+.shimmer-bg{
+  background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s linear infinite;
+  border-radius:var(--r);
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg3);border:1px solid var(--line);padding:10px 18px;border-radius:8px;font-size:.85rem;font-weight:600;z-index:300;transition:transform .25s ease,opacity .25s ease;opacity:0;pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,.4)"></div>
+<div class="conn-banner" id="connBanner">Нет связи с сервером — запусти python server.py</div>
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" onclick="go('home');return false"><span class="logo-sk">SK</span><span class="logo-text">FACEIT</span></a>
+    <nav class="nav">
+      <a href="#" class="nav-link active" data-page="home" onclick="go('home');return false">Главная</a>
+      <a href="#" class="nav-link" data-page="play" onclick="go('play');return false">Играть</a>
+      <a href="#" class="nav-link" data-page="profile" onclick="go('profile');return false">Профиль</a>
+      <a href="#" class="nav-link" data-page="community" onclick="go('community');loadCommunity();return false">Сообщество</a>
+      <a href="#" class="nav-link" onclick="go('home');setTimeout(()=>document.getElementById('rankings').scrollIntoView({behavior:'smooth'}),50);return false">Рейтинг</a>
+    </nav>
+    <div class="online-badge"><span class="online-dot" id="onlineDot"></span><span id="onlineCount">—</span></div>
+    <div class="header-actions" id="headerActions">
+      <button class="btn btn-ghost" id="btnLogin">Войти</button>
+      <button class="btn btn-primary" id="btnRegister">Регистрация</button>
+    </div>
+    <div class="header-actions user-wrap hidden" id="headerUser">
+      <div class="user-chip" id="userChip"><div class="user-chip-av" id="userAv">?</div><span class="user-chip-name" id="userName">User</span></div>
+      <div class="user-menu" id="userMenu">
+        <button class="user-menu-item" onclick="go('profile');closeUserMenu()">Мой профиль</button>
+        <button class="user-menu-item" onclick="go('play');closeUserMenu()">Играть</button>
+        <button class="user-menu-item" id="btnLogout" style="color:var(--red)">Выйти</button>
+      </div>
+    </div>
+    <button class="mobile-btn" id="mobBtn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobNav">
+  <a href="#" class="nav-link" onclick="go('home');closeMob();return false">Главная</a>
+  <a href="#" class="nav-link" onclick="go('play');closeMob();return false">Играть</a>
+  <a href="#" class="nav-link" onclick="go('profile');closeMob();return false">Профиль</a>
+  <a href="#" class="nav-link" onclick="go('community');loadCommunity();closeMob();return false">Сообщество</a>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Competitive Platform</div>
+        <h1>Играй. Побеждай.<br><span>Расти в ELO</span></h1>
+        <p class="hero-desc">SKFACEIT — соревновательная платформа: быстрый матчмейкинг, рейтинг, турниры и детальная статистика.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="go('play')">Найти матч</button>
+          <button class="btn btn-outline btn-lg" onclick="go('profile')">Профиль</button>
+        </div>
+        <div class="hero-stats">
+          <div><span class="hs-val">12.4K</span><span class="hs-lbl">онлайн</span></div>
+          <div><span class="hs-val">847</span><span class="hs-lbl">матчей сегодня</span></div>
+          <div><span class="hs-val">~4с</span><span class="hs-lbl">поиск матча</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="lvl-card">
+          <div class="lvl-top">
+            <div class="lvl-badge" id="homeLvl">4</div>
+            <div class="lvl-meta"><div class="elo" id="homeElo">1000 ELO</div><div class="sub" id="homeLvlSub">Level 4</div></div>
+          </div>
+          <div class="lvl-bar"><div class="lvl-fill" id="homeBar" style="width:60%"></div></div>
+          <div class="lvl-xp"><span>Прогресс уровня</span><span id="homeNeed">до Level 5</span></div>
+          <div class="lvl-stats">
+            <div><strong id="homeKd">1.00</strong><span>K/D</span></div>
+            <div><strong id="homeWr">—</strong><span>Winrate</span></div>
+            <div><strong id="homeHs">40%</strong><span>HS%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><h2>Live матчи</h2><span class="link" onclick="go('play')">Играть →</span></div>
+      <div class="matches-grid" id="matchesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="rankings">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Лидерборд</h2>
+        <div class="tabs"><button class="tab active">EU</button><button class="tab">NA</button><button class="tab">ASIA</button></div>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>#</th><th>Игрок</th><th>Lvl</th><th>ELO</th><th>W/L</th><th>K/D</th><th>HS%</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head" style="justify-content:center;flex-direction:column;text-align:center">
+        <h2>Почему SKFACEIT</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><div class="feat-ic">⚡</div><h3>Быстрый матчмейкинг</h3><p>Skill-based подбор. Среднее время поиска — секунды.</p></div>
+        <div class="feat"><div class="feat-ic">📊</div><h3>Статистика</h3><p>K/D, ADR, KAST, HS%, форма и разбор по картам.</p></div>
+        <div class="feat"><div class="feat-ic">🏆</div><h3>Турниры</h3><p>Ежедневные и сезонные турниры с призовым фондом.</p></div>
+        <div class="feat"><div class="feat-ic">🛡</div><h3>Fair play</h3><p>Античит и система репортов для чистой игры.</p></div>
+        <div class="feat"><div class="feat-ic">🎮</div><h3>Режимы</h3><p>5v5 Ranked и 1v1 Arena под любой стиль.</p></div>
+        <div class="feat"><div class="feat-ic">👥</div><h3>Команды</h3><p>Пати, кланы и team-league в одном месте.</p></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="cta">
+    <div class="container">
+      <h2>Готов подняться в рейтинге?</h2>
+      <p>Создай аккаунт и зайди в первую катку</p>
+      <button class="btn btn-primary btn-lg" onclick="go('play')">Найти матч</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="go('home');return false"><span class="logo-sk">SK</span><span class="logo-text">FACEIT</span></a>
+        <p>Competitive platform. Play. Rank. Win.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Платформа</h4><a onclick="go('play')">Играть</a><a onclick="go('profile')">Профиль</a></div>
+        <div><h4>Поддержка</h4><a>FAQ</a><a>Discord</a></div>
+        <div><h4>Legal</h4><a>Terms</a><a>Privacy</a></div>
+      </div>
+    </div>
+    <div class="footer-bot"><div class="container">© 2026 SKFACEIT</div></div>
+  </footer>
+</div>
+
+<!-- PLAY -->
+<div class="page" id="page-play">
+  <div class="container play-wrap">
+    <div class="play-grid">
+      <div class="panel panel-pad">
+        <div class="play-title"><h1>Поиск матча</h1><span id="playElo">1000 ELO · Level 4</span></div>
+        <div class="mode-row">
+          <button class="mode-btn active" data-mode="5v5">5v5 Ranked</button>
+          <button class="mode-btn" data-mode="2v2">2v2 Ranked</button>
+          <button class="mode-btn" data-mode="1v1">1v1 Arena</button>
+        </div>
+        <div class="queue-box">
+          <div id="qIdle">
+            <div class="ic">⚔</div>
+            <p>Готов к поиску</p>
+            <button class="btn btn-primary btn-lg" id="btnStart">Найти матч</button>
+          </div>
+          <div id="qSearch" class="hidden">
+            <div class="spinner"></div>
+            <p>Поиск матча...</p>
+            <p class="q-time" id="qTime">0:00</p>
+            <p class="q-hint search-info">Среднее время: ~4 сек</p>
+            <button class="btn btn-outline" id="btnCancel">Отменить</button>
+          </div>
+          <div id="qFound" class="hidden">
+            <div class="found-check">✓</div>
+            <p>Матч найден!</p>
+            <p class="found-map" id="qMap">Arena Alpha</p>
+            <div class="accept-track"><div class="accept-fill" id="qBar"></div></div>
+            <p class="q-hint" id="qCd">Вход в лобби...</p>
+            <button class="btn btn-primary btn-lg" id="btnAccept">В лобби</button>
+          </div>
+        </div>
+        <div class="party-block">
+          <h3>Пати <span>1/5</span></h3>
+          <div class="party-row">
+            <div class="party-slot filled"><div class="av" id="partyAv">?</div><span id="partyNick">—</span><span class="you">Вы</span></div>
+            <div class="party-slot empty">+</div>
+            <div class="party-slot empty">+</div>
+            <div class="party-slot empty">+</div>
+            <div class="party-slot empty">+</div>
+          </div>
+          <button class="btn btn-outline btn-sm">Пригласить</button>
+        </div>
+      </div>
+      <div class="panel panel-pad settings-side">
+        <h2>Настройки</h2>
+        <div class="sg"><label>Регион</label>
+          <select class="select"><option>Europe</option><option>North America</option><option>Asia</option></select>
+        </div>
+        <div class="sg"><label>Карты</label>
+          <div class="map-list" id="rankedMaps"></div>
+        </div>
+        <div class="sg"><label>Тикрейт</label>
+          <select class="select"><option>128 tick</option><option>64 tick</option></select>
+        </div>
+        <div class="sg"><label class="toggle-row"><input type="checkbox" checked> Только с микрофоном</label></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="container profile-wrap">
+    <div class="prof-head">
+      <div class="prof-av-wrap"><div class="prof-av" id="profAv">?</div><div class="prof-lvl" id="profLvlBadge">4</div></div>
+      <div class="prof-info">
+        <h1 id="profName">Guest</h1>
+        <div class="prof-meta">
+          <span class="elo-tag" id="profElo">1000 ELO</span>
+          <span class="meta-t" id="profMatches">0 матчей</span>
+          <span class="meta-t" id="profWl">0-0</span>
+          <span class="meta-t" id="profStandKnifeId" style="font-weight:700;color:var(--txt)">StandKnife ID: не указан</span>
+        </div>
+        <div class="prof-actions" style="flex-wrap:wrap;align-items:center">
+          <input id="standKnifeIdInput" placeholder="Твой ID в StandKnife" maxlength="64" style="max-width:190px;padding:7px 9px">
+          <button class="btn btn-outline btn-sm" id="saveStandKnifeId">Сохранить ID</button>
+          <label class="btn btn-outline btn-sm" for="customAvatarFile" style="cursor:pointer">Изменить аватар</label>
+          <input id="customAvatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="btn btn-primary btn-sm">Пригласить</button>
+          <button class="btn btn-outline btn-sm">Сравнить</button>
+        </div>
+      </div>
+      <div class="prof-side-lvl">
+        <div class="t">Уровень</div>
+        <div class="b" id="profLvl">Level 4</div>
+        <div class="lvl-bar"><div class="lvl-fill" id="profBar" style="width:60%"></div></div>
+        <div class="lvl-xp" style="margin:6px 0 0;justify-content:center"><span id="profNeed">до Level 5</span></div>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-box"><div class="n" id="stKd">1.00</div><div class="l">K/D</div></div>
+      <div class="stat-box"><div class="n" id="stWr">—</div><div class="l">Winrate</div></div>
+      <div class="stat-box"><div class="n" id="stHs">40%</div><div class="l">HS%</div></div>
+      <div class="stat-box"><div class="n" id="stWins">0</div><div class="l">Wins</div></div>
+      <div class="stat-box"><div class="n" id="stLoss">0</div><div class="l">Losses</div></div>
+      <div class="stat-box"><div class="n" id="stLvl">4</div><div class="l">Level</div></div>
+    </div>
+    <div class="prof-cols">
+      <div class="panel">
+        <div class="panel-h"><h2>Последние матчи</h2></div>
+        <div id="mhList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h2>Карты</h2></div>
+        <div id="mapsList"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <div class="panel-h"><h2>Форма (20)</h2></div>
+      <div class="form-row" id="formBar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY / TEAMS / MODERATION -->
+<div class="page" id="page-community">
+  <div class="container" style="padding:34px 0 70px">
+    <div class="eyebrow">SOCIAL & COMPETITIVE</div><h1 style="margin:8px 0 20px">Сообщество SK-FACEIT</h1>
+    <div class="panel" style="padding:20px;margin-bottom:14px"><h2>Друзья</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><input id="friendNick" placeholder="Ник игрока" style="max-width:240px"><button class="btn btn-primary" id="friendSend">Добавить</button></div><div id="friendRequests"></div><div id="friendsList"></div></div>
+    <div class="panel" style="padding:20px;margin-bottom:14px"><h2>Команды</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><input id="teamName" placeholder="Название команды" style="max-width:240px"><button class="btn btn-primary" id="teamCreate">Создать команду</button></div><div id="teamsList"></div><div id="teamInvites"></div></div>
+    <div class="panel" style="padding:20px;margin-bottom:14px"><h2>Жалоба на игрока</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><input id="reportNick" placeholder="Ник игрока"><select id="reportCategory"><option value="cheating">Читы</option><option value="abuse">Оскорбления</option><option value="smurf">Смурфинг</option><option value="other">Другое</option></select></div><textarea id="reportDetails" placeholder="Опиши ситуацию" style="width:100%;min-height:75px"></textarea><button class="btn btn-outline" id="reportSend" style="margin-top:8px">Отправить жалобу</button></div>
+    <div class="panel" style="padding:20px;margin-bottom:14px"><h2>Сезон и дивизион</h2><div id="seasonInfo">Загрузка…</div></div>
+    <div class="panel" style="padding:20px"><h2>Панель администратора</h2><p style="color:var(--muted)">Доступ защищён ключом ADMIN_KEY из переменных окружения Render.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="adminKey" type="password" placeholder="Ключ администратора"><button class="btn btn-primary" id="adminLoad">Открыть панель</button></div><div id="adminPanel" style="margin-top:14px"></div></div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div class="page" id="page-lobby">
+  <div class="container lobby-wrap">
+    <div class="lobby-top">
+      <h1>Лобби</h1>
+      <div class="lobby-info">
+        <span class="lobby-map" id="lobbyMap">Arena Alpha</span>
+        <span class="lobby-mode">5v5 Ranked</span>
+        <span class="lobby-timer" id="lobbyTimer">1:30</span>
+      </div>
+    </div>
+    <div class="lobby-teams">
+      <div class="team-col a"><div class="team-hd"><span>Team A</span><span id="teamAReady">0/5</span></div><div id="teamASlots"></div></div>
+      <div class="lobby-vs">VS</div>
+      <div class="team-col b"><div class="team-hd"><span>Team B</span><span id="teamBReady">0/5</span></div><div id="teamBSlots"></div></div>
+    </div>
+    <div class="lobby-bot">
+      <div class="chat-box">
+        <div class="chat-hd">Чат лобби</div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-in">
+          <input type="text" id="chatInput" placeholder="Сообщение..." maxlength="120">
+          <button class="btn btn-primary btn-sm" id="chatSend">→</button>
+        </div>
+      </div>
+      <div class="lobby-act">
+        <div class="ready-lbl">Готовы: <strong id="readyTotal">0/10</strong></div>
+        <button class="btn btn-ok btn-lg btn-block" id="btnReady">Готов</button>
+        <button class="btn btn-outline btn-block" id="btnLeave">Покинуть</button>
+        <p class="lobby-hint" id="lobbyHint">Ожидание игроков...</p>
+        <div id="matchSubmitPanel" class="hidden" style="margin-top:16px;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:10px">
+          <strong style="display:block;margin-bottom:8px">Завершили игру?</strong>
+          <p style="font-size:.78rem;color:var(--muted);margin:0 0 10px">Загрузи скриншот итогового табло. Если OCR не распознает счёт, введи его вручную. Соперник должен отправить такой же результат.</p>
+          <input type="file" id="matchScreenshot" accept="image/png,image/jpeg,image/webp" style="width:100%;font-size:.75rem;margin-bottom:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label style="font-size:.75rem;color:var(--muted)">Team A<input type="number" id="matchScoreA" min="0" max="99" placeholder="Счёт A"></label>
+            <label style="font-size:.75rem;color:var(--muted)">Team B<input type="number" id="matchScoreB" min="0" max="99" placeholder="Счёт B"></label>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnSubmitMatch" style="margin-top:10px">Отправить результат</button>
+          <div id="matchSubmitStatus" style="font-size:.78rem;color:var(--muted);margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- GENERIC MODAL -->
+<div class="modal-overlay" id="appModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-hd"><h2 id="appModalTitle">—</h2><button class="modal-x" id="appModalClose">&times;</button></div>
+    <div id="appModalBody" style="font-size:.9rem;color:var(--muted);line-height:1.55"></div>
+    <div id="appModalActions" style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-hd"><h2 id="authTitle">Вход</h2><button class="modal-x" id="authClose">&times;</button></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">Вход</button>
+      <button class="auth-tab" data-auth="register">Регистрация</button>
+    </div>
+    <div class="fsucc" id="authSuccess"></div>
+    <form id="formLogin">
+      <div class="fg"><label>Ник или email</label><input type="text" id="loginUser" required><div class="ferr" id="loginUserErr"></div></div>
+      <div class="fg"><label>Пароль</label><input type="password" id="loginPass" required><div class="ferr" id="loginPassErr"></div></div>
+      <button type="submit" class="btn btn-primary btn-lg auth-sub">Войти</button>
+      <div class="auth-ft">Нет аккаунта? <span id="switchToReg">Регистрация</span></div>
+    </form>
+    <form id="formRegister" class="hidden">
+      <div class="fg"><label>Никнейм</label><input type="text" id="regNick" minlength="3" maxlength="16" required><div class="ferr" id="regNickErr"></div></div>
+      <div class="fg"><label>Email</label><input type="email" id="regEmail" required><div class="ferr" id="regEmailErr"></div></div>
+      <div class="fg"><label>Пароль</label><input type="password" id="regPass" minlength="6" required><div class="ferr" id="regPassErr"></div></div>
+      <div class="fg"><label>Повтор пароля</label><input type="password" id="regPass2" required><div class="ferr" id="regPass2Err"></div></div>
+      <button type="submit" class="btn btn-primary btn-lg auth-sub">Создать аккаунт</button>
+      <div class="auth-ft">Уже есть аккаунт? <span id="switchToLogin">Войти</span></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const MAPS_5V5=['Sandstone','Province','Rust','Mirage','Dust2','Dune','Breeze','Prison','Hanami'];
+const MAPS_2V2=[...MAPS_5V5];
+const MAPS_1V1=['Block','Bridge','Cableway','Pipeline','Pool','Temple','Yard'];
+const MAPS_BY_MODE={'1v1':MAPS_1V1,'2v2':MAPS_2V2,'5v5':MAPS_5V5};
+const MAPS=MAPS_5V5;
+function renderQueueMaps(){
+  const root=document.getElementById('rankedMaps');
+  if(!root)return;
+  const pool=MAPS_BY_MODE[selectedMode]||MAPS_5V5;
+  root.classList.add('map-card-grid');
+  root.classList.toggle('map-card-grid-1v1',selectedMode==='1v1');
+  const allMapNames=[...MAPS_5V5,...MAPS_1V1];
+  root.innerHTML=pool.map(name=>{
+    const idx=allMapNames.indexOf(name);
+    const x=(idx%4)*100/3;
+    const y=Math.floor(idx/4)*100/3;
+    return `<label class="map-card">
+      <input type="checkbox" value="${name}" checked aria-label="Выбрать карту ${name}">
+      <span class="map-card-image" role="img" aria-label="${name}" style="background-position:${x}% ${y}%"></span>
+      <span class="map-card-name">${name}</span>
+      <span class="map-card-selected">✓ ВЫБРАНА</span>
+    </label>`;
+  }).join('');
+}
+const MATCHES=[
+  {map:'Arena Alpha',t1:'Shadow',s1:12,t2:'Phoenix',s2:9,live:true},
+  {map:'Sector 7',t1:'Vortex',s1:8,t2:'Apex',s2:11,live:true},
+  {map:'Ash Plains',t1:'Nova',s1:16,t2:'Rift',s2:14,live:false},
+  {map:'Neon Core',t1:'Pulse',s1:7,t2:'Orbit',s2:7,live:true},
+  {map:'Iron Peak',t1:'Echo',s1:13,t2:'Drift',s2:10,live:false},
+  {map:'Void Station',t1:'Blaze',s1:5,t2:'Storm',s2:9,live:true},
+];
+const MH=[
+  {r:'W',m:'Arena Alpha',s:'16-11',kd:'24/14'},{r:'W',m:'Sector 7',s:'16-9',kd:'19/11'},
+  {r:'L',m:'Neon Core',s:'12-16',kd:'15/18'},{r:'W',m:'Ash Plains',s:'16-13',kd:'22/16'},
+  {r:'L',m:'Iron Peak',s:'10-16',kd:'11/19'},{r:'W',m:'Arena Alpha',s:'16-7',kd:'21/9'},
+  {r:'W',m:'Void Station',s:'16-14',kd:'18/15'},{r:'L',m:'Sector 7',s:'13-16',kd:'16/17'},
+  {r:'W',m:'Neon Core',s:'16-12',kd:'20/13'},{r:'W',m:'Arena Alpha',s:'16-8',kd:'25/10'},
+];
+const MAPSTATS=MAPS.map(n=>({n,wr:0,g:0}));
+const FORM='WWLWLWWLWWWLWWLWWWLW'.split('');
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  el.classList.remove('active');
+  void el.offsetWidth;
+  el.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active',l.dataset.page===page));
+  window.scrollTo(0,0);
+}
+function closeMob(){document.getElementById('mobNav').classList.remove('open')}
+document.getElementById('mobBtn').onclick=()=>document.getElementById('mobNav').classList.toggle('open');
+
+document.getElementById('matchesGrid').innerHTML=MATCHES.map(m=>`
+  <div class="match-card"><div class="match-top"><span class="match-map">${m.map}</span>
+  ${m.live?'<span class="live-tag">LIVE</span>':'<span style="color:var(--dim);font-size:.7rem;font-weight:600">ENDED</span>'}</div>
+  <div class="match-body">
+    <div class="m-team"><div class="m-av">${m.t1.slice(0,2)}</div><span class="m-name">${m.t1}</span></div>
+    <div class="m-score"><span>${m.s1}</span><span class="sep">:</span><span>${m.s2}</span></div>
+    <div class="m-team right"><div class="m-av">${m.t2.slice(0,2)}</div><span class="m-name">${m.t2}</span></div>
+  </div></div>`).join('');
+
+async function loadLeaderboard(){
+  const body=document.getElementById('lbBody');
+  if(!body)return;
+  try{
+    const r=await fetch('/api/leaderboard');
+    const data=await r.json();
+    const players=data.players||[];
+    if(!players.length){
+      body.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Пока нет подтверждённых игроков. Зарегистрируйся первым!</td></tr>';
+      return;
+    }
+    body.innerHTML=players.map(p=>`
+      <tr><td><strong>${p.rank}</strong></td>
+      <td><div class="p-cell"><div class="p-av">${p.nick.slice(0,2).toUpperCase()}</div><span class="p-name">${p.nick}</span></div></td>
+      <td><span class="lvl-pill">${p.level}</span></td>
+      <td class="elo-num">${p.elo}</td><td>${p.wl}</td><td>${p.kd_s}</td><td>${p.hs_s}</td></tr>`).join('');
+  }catch{
+    body.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Не удалось загрузить рейтинг</td></tr>';
+  }
+}
+loadLeaderboard();
+setInterval(loadLeaderboard, 15000);
+
+document.getElementById('mhList').innerHTML=MH.map(m=>`
+  <div class="mh-row"><span class="res ${m.r==='W'?'w':'l'}">${m.r==='W'?'WIN':'LOSS'}</span>
+  <span class="mh-map">${m.m}</span><span class="mh-sc">${m.s}</span><span class="mh-kd">${m.kd}</span></div>`).join('');
+
+document.getElementById('mapsList').innerHTML=MAPSTATS.map(m=>`
+  <div class="map-row"><span class="map-n">${m.n}</span>
+  <div class="map-track"><div class="map-fill" style="width:${m.wr}%"></div></div>
+  <span class="map-wr">${m.wr}%</span><span class="map-g">${m.g}</span></div>`).join('');
+
+document.getElementById('formBar').innerHTML=FORM.map(f=>`<div class="form-d ${f.toLowerCase()}">${f}</div>`).join('');
+
+/* ONLINE */
+let currentLobby=null,lobbyTickInt=null,pollInt=null,searchInt=null,searchSec=0,selectedMode='5v5',iAmReady=false,lastChatLen=0;
+renderQueueMaps();
+const qIdle=document.getElementById('qIdle'),qSearch=document.getElementById('qSearch'),qFound=document.getElementById('qFound');
+function showQ(el){qIdle.classList.add('hidden');qSearch.classList.add('hidden');qFound.classList.add('hidden');el.classList.remove('hidden')}
+function getMyNick(){const s=getSession();return s?s.nick:null}
+async function api(method,path,body){
+  const opts={method,headers:{'Content-Type':'application/json'}};
+  const session=getSession();
+  const payload=body?{...body,token:session?.token||''}:{token:session?.token||''};
+  if(body || method==='POST')opts.body=JSON.stringify(payload);
+  const r=await fetch(path,opts);return r.json().then(d=>({ok:r.ok,status:r.status,data:d}));
+}
+async function ensureAuth(){
+  const nick=getMyNick();if(!nick)return null;
+  try{const s=getSession();await api('POST','/api/auth',{nick,elo:s?.elo||1000});return nick}catch{return null}
+}
+async function poll(){
+  const nick=getMyNick();
+  if(!nick){document.getElementById('onlineDot').classList.remove('on');return}
+  try{
+    const st=await (await fetch('/api/state?nick='+encodeURIComponent(nick)+'&token='+encodeURIComponent(getSession()?.token||''))).json();
+    document.getElementById('onlineDot').classList.add('on');
+    document.getElementById('connBanner').classList.remove('show');
+    document.getElementById('onlineCount').textContent=st.online||'—';
+    if(st.status==='queue'){
+      if(qSearch.classList.contains('hidden'))showQ(qSearch);
+      const info=document.querySelector('.search-info');
+      if(info)info.textContent='В очереди: '+(st.queue_total||1)+' · нужно 2 игрока';
+    }
+    if(st.lobby&&!st.lobby.ended){
+      const wasNew=!currentLobby||currentLobby.id!==st.lobby.id;
+      currentLobby=st.lobby;
+      if(wasNew&&!document.getElementById('page-lobby').classList.contains('active')){
+        clearInterval(searchInt);
+        document.getElementById('qMap').textContent=st.lobby.map;
+        showQ(qFound);
+        setTimeout(()=>enterLobbyUI(st.lobby),700);
+      }else if(document.getElementById('page-lobby').classList.contains('active')){
+        renderOnlineLobby(st.lobby);syncChat(st.lobby);
+      }
+    }
+    if(st.lobby&&st.lobby.ended){
+      const reason=st.lobby.end_reason;
+      const result=st.lobby.result||null;
+      const finishedLobby=st.lobby;
+      currentLobby=null;clearInterval(lobbyTickInt);showQ(qIdle);
+      if(reason==='verified'){
+        setTimeout(()=>{
+          showMatchResult(result, finishedLobby);
+          refreshMeStats();
+        }, 400);
+      } else if(reason==='timeout'){
+        toast('Время лобби вышло');
+        go('play');
+      } else if(reason==='empty'){
+        toast('Лобби распущено');
+        go('play');
+      }
+    }
+  }catch{
+    document.getElementById('onlineDot').classList.remove('on');
+    document.getElementById('connBanner').classList.add('show');
+    document.getElementById('onlineCount').textContent='—';
+  }
+}
+function syncChat(lobby){
+  const msgs=lobby.chat||[];if(msgs.length===lastChatLen)return;
+  const box=document.getElementById('chatMsgs');
+  if(lastChatLen===0)box.innerHTML='';
+  for(let i=lastChatLen;i<msgs.length;i++){
+    const m=msgs[i];if(m.sys)addChat(null,m.text,true);else addChat(m.user,m.text,false);
+  }
+  lastChatLen=msgs.length;
+}
+function enterLobbyUI(lobby){
+  currentLobby=lobby;iAmReady=false;lastChatLen=0;
+  const submitPanel=document.getElementById('matchSubmitPanel');if(submitPanel)submitPanel.classList.add('hidden');
+  const submitStatus=document.getElementById('matchSubmitStatus');if(submitStatus)submitStatus.textContent='';
+  const screenshot=document.getElementById('matchScreenshot');if(screenshot)screenshot.value='';
+  const scoreA=document.getElementById('matchScoreA');if(scoreA)scoreA.value='';
+  const scoreB=document.getElementById('matchScoreB');if(scoreB)scoreB.value='';
+  document.getElementById('chatMsgs').innerHTML='';
+  go('lobby');renderOnlineLobby(lobby);syncChat(lobby);
+  clearInterval(lobbyTickInt);
+  lobbyTickInt=setInterval(()=>{
+    if(!currentLobby)return;
+    const el=document.getElementById('lobbyTimer');
+    if(currentLobby.started){el.textContent='LIVE';el.className='lobby-timer';return}
+    const left=Math.max(0,Math.floor((currentLobby.endsAt-Date.now())/1000));
+    el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    el.className='lobby-timer'+(left<=30?(left<=10?' urgent':' warn'):'');
+  },250);
+}
+function renderOnlineLobby(lobby){
+  if(!lobby)return;
+  document.getElementById('lobbyMap').textContent=lobby.map;
+  const teamA=lobby.players.filter(p=>p.team==='a');
+  const teamB=lobby.players.filter(p=>p.team==='b');
+  function slot(p){
+    const isYou=!p.bot&&p.nick===getMyNick();
+    let stCls='wait',stTxt=p.ready?'Готов':'Ждёт';
+    if(isYou){stCls='you';stTxt=p.ready?'Вы · Готов':'Вы'}
+    else if(p.bot){stTxt=p.ready?'Бот · Готов':'Бот';if(p.ready)stCls='rdy'}
+    else if(p.ready)stCls='rdy';
+    return `<div class="l-slot"><div class="l-av ${p.ready?'rdy':''}">${p.nick.slice(0,2).toUpperCase()}</div>
+      <div class="l-info"><div class="l-name">${p.nick}${p.bot?' <span style="color:var(--dim);font-size:.7rem">bot</span>':''}</div>
+      <div class="l-elo">${p.elo} ELO</div></div>
+      <span class="l-st ${stCls}">${stTxt}</span></div>`;
+  }
+  document.getElementById('teamASlots').innerHTML=teamA.map(slot).join('');
+  document.getElementById('teamBSlots').innerHTML=teamB.map(slot).join('');
+  document.getElementById('teamAReady').textContent=teamA.filter(p=>p.ready).length+'/'+teamA.length;
+  document.getElementById('teamBReady').textContent=teamB.filter(p=>p.ready).length+'/'+teamB.length;
+  document.getElementById('readyTotal').textContent=lobby.players.filter(p=>p.ready).length+'/'+lobby.players.length;
+  const me=lobby.players.find(p=>!p.bot&&p.nick===getMyNick());
+  const readyBtn=document.getElementById('btnReady');
+  const submitPanel=document.getElementById('matchSubmitPanel');
+  const hint=document.getElementById('lobbyHint');
+  if(lobby.started){
+    readyBtn.disabled=true;readyBtn.textContent='Матч начался';readyBtn.className='btn btn-outline btn-lg btn-block';
+    submitPanel.classList.remove('hidden');
+    hint.textContent=lobby.match_status==='disputed'?'Результаты расходятся — ожидается проверка.':
+      lobby.match_status==='awaiting_opponent'?'Результат отправлен. Ожидается подтверждение соперника.':
+      'Открой StandKnife, сыграй матч и отправь скриншот итогового табло.';
+    const sub=lobby.submissions||{};
+    const status=document.getElementById('matchSubmitStatus');
+    if(status && (sub.a||sub.b)){
+      status.textContent='Отправлено: '+(sub.a?'Team A ':'')+(sub.b?'Team B':'');
+    }
+  }else{
+    readyBtn.disabled=false;
+    if(me){iAmReady=me.ready;readyBtn.textContent=me.ready?'Не готов':'Готов';
+      readyBtn.className=me.ready?'btn btn-outline btn-lg btn-block':'btn btn-ok btn-lg btn-block'}
+    submitPanel.classList.add('hidden');
+    hint.textContent='Ожидание готовности всех игроков...';
+  }
+}
+
+function showMatchResult(result, lobby){
+  if(!result){
+    toast('Матч завершён');
+    go('home');
+    return;
+  }
+  const me = (result.players||[]).find(p => p.nick === getMyNick());
+  const sa = result.score_a, sb = result.score_b;
+  const won = me ? me.won : (result.winner === 'a');
+  const delta = me ? me.elo_delta : 0;
+  const eloAfter = me ? me.elo_after : null;
+  const title = won ? 'Победа!' : 'Поражение';
+  const color = won ? 'var(--green)' : 'var(--red)';
+  const dSign = delta > 0 ? '+' + delta : String(delta);
+  const body = `
+    <div style="text-align:center;padding:8px 0 4px">
+      <div style="font-size:1.6rem;font-weight:800;color:${color};margin-bottom:6px">${title}</div>
+      <div style="font-size:1.25rem;font-weight:700;margin-bottom:4px">${sa} : ${sb}</div>
+      <div style="color:var(--muted);font-size:.9rem;margin-bottom:14px">${result.map} · ${result.mode} Ranked</div>
+      ${me ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0">
+          <div style="background:var(--bg3);border-radius:8px;padding:12px 8px">
+            <div style="color:var(--muted);font-size:.72rem;text-transform:uppercase">ELO изменение</div>
+            <div style="font-weight:800;font-size:1.1rem;color:${delta>=0?'var(--green)':'var(--red)'}">${dSign}</div>
+            <div style="color:var(--dim);font-size:.75rem">Теперь ${eloAfter}</div>
+          </div>
+          <div style="background:var(--bg3);border-radius:8px;padding:12px 8px">
+            <div style="color:var(--muted);font-size:.72rem;text-transform:uppercase">Подтверждение</div>
+            <div style="font-weight:800;font-size:1.1rem">Обе команды</div>
+            <div style="color:var(--dim);font-size:.75rem">Результат проверен</div>
+          </div>
+        </div>
+      ` : ''}
+    </div>`;
+  openAppModal(title, body, [
+    {label:'В профиль', primary:true, fn:()=>{closeAppModal();go('profile')}},
+    {label:'Играть ещё', fn:()=>{closeAppModal();go('play')}},
+  ]);
+}
+
+function renderMatchHistory(hist){
+  const list = document.getElementById('mhList');
+  if(!list) return;
+  const rows = (hist && hist.length) ? hist : null;
+  if(!rows){
+    // keep demo fallback only if no real data
+    return;
+  }
+  list.innerHTML = rows.map(m => `
+    <div class="mh-row"><span class="mh-r ${m.r==='W'?'w':'l'}">${m.r}</span>
+    <span class="mh-map">${m.m}</span><span class="mh-s">${m.s}</span>
+    <span class="mh-kd">${m.kd}</span>
+    ${m.elo_d!=null?`<span class="mh-elo" style="color:${m.elo_d>=0?'var(--green)':'var(--red)'};font-size:.78rem;margin-left:6px">${m.elo_d>0?'+':''}${m.elo_d}</span>`:''}
+    </div>`).join('');
+}
+
+function addChat(user,text,sys){
+  const box=document.getElementById('chatMsgs');if(!box)return;
+  const div=document.createElement('div');div.className='chat-msg';
+  const span=document.createElement('span');
+  if(sys){span.className='sys';span.textContent=String(text||'');div.appendChild(span)}
+  else{
+    const who=document.createElement('span');who.className='u';who.textContent=String(user||'Игрок')+': ';
+    div.appendChild(who);div.appendChild(document.createTextNode(String(text||'')));
+  }
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById('btnStart').onclick=async()=>{
+  if(!getSession()){openAuth('login');return}
+  const nick=await ensureAuth();
+  if(!nick){alert('Нет связи с сервером');return}
+  showQ(qSearch);searchSec=0;document.getElementById('qTime').textContent='0:00';
+  clearInterval(searchInt);
+  searchInt=setInterval(()=>{searchSec++;document.getElementById('qTime').textContent=Math.floor(searchSec/60)+':'+String(searchSec%60).padStart(2,'0')},1000);
+  const maps=[...document.querySelectorAll('#rankedMaps input:checked')].map(x=>x.value);await api('POST','/api/queue/join',{nick,mode:selectedMode,maps});poll();
+};
+document.getElementById('btnCancel').onclick=async()=>{
+  clearInterval(searchInt);const nick=getMyNick();
+  if(nick)await api('POST','/api/queue/leave',{nick});showQ(qIdle);
+};
+document.getElementById('btnAccept').onclick=()=>{if(currentLobby)enterLobbyUI(currentLobby)};
+document.getElementById('btnReady').onclick=async()=>{
+  const nick=getMyNick();if(!nick||!currentLobby)return;
+  await api('POST','/api/lobby/ready',{nick,ready:!iAmReady});poll();
+};
+document.getElementById('btnLeave').onclick=async()=>{
+  const nick=getMyNick();if(nick)await api('POST','/api/lobby/leave',{nick});
+  clearInterval(lobbyTickInt);currentLobby=null;showQ(qIdle);go('play');
+};
+document.getElementById('chatSend').onclick=async()=>{
+  const inp=document.getElementById('chatInput');const t=inp.value.trim();if(!t)return;
+  const nick=getMyNick();if(nick)await api('POST','/api/lobby/chat',{nick,text:t});
+  inp.value='';poll();
+};
+document.getElementById('btnSubmitMatch').onclick=async()=>{
+  const nick=getMyNick();const file=document.getElementById('matchScreenshot').files[0];
+  const status=document.getElementById('matchSubmitStatus');
+  if(!nick||!currentLobby){toast('Нет активного матча');return}
+  if(!file){status.textContent='Сначала выбери скриншот.';return}
+  if(file.size>5*1024*1024){status.textContent='Максимальный размер — 5 МБ.';return}
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){status.textContent='Формат: PNG, JPG или WEBP.';return}
+  const btn=document.getElementById('btnSubmitMatch');btn.disabled=true;btn.textContent='Обработка...';
+  try{
+    const image=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
+    });
+    const sa=document.getElementById('matchScoreA').value;
+    const sb=document.getElementById('matchScoreB').value;
+    const r=await api('POST','/api/match/submit',{nick,image,score_a:sa,score_b:sb});
+    status.textContent=r.data.message||r.data.error||(r.ok?'Результат отправлен':'Ошибка отправки');
+    if(r.data.status==='needs_score')status.textContent=r.data.message+' Введи Team A и Team B и нажми отправить снова.';
+    if(r.data.status==='verified'){status.textContent='Матч подтверждён! ELO обновлён.';poll();refreshMeStats()}
+    if(r.data.status==='disputed')status.textContent='Счета отличаются. Администратор должен проверить матч.';
+    if(r.data.status==='awaiting_opponent')status.textContent='Скриншот принят. Ждём такой же результат от соперника.';
+    poll();
+  }catch(e){status.textContent='Не удалось отправить скриншот. Проверь соединение.'}
+  finally{btn.disabled=false;btn.textContent='Отправить результат'}
+};
+document.getElementById('chatInput').onkeydown=e=>{if(e.key==='Enter')document.getElementById('chatSend').click()};
+document.querySelectorAll('.mode-btn').forEach(t=>{
+  t.onclick=()=>{document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));t.classList.add('active');selectedMode=t.dataset.mode||'5v5';renderQueueMaps()};
+});
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active')};
+});
+
+
+async function loadCommunity(){
+ const nick=getMyNick(); if(!nick){toast('Сначала войди в аккаунт');openAuth('login');return}
+ const r=await api('GET','/api/community?nick='+encodeURIComponent(nick)+'&token='+encodeURIComponent(getSession()?.token||'')); if(!r.ok){toast(r.data.error||'Ошибка');return} const d=r.data;
+ document.getElementById('friendsList').innerHTML='<h3>Друзья ('+d.friends.length+')</h3>'+(d.friends.map(f=>'<div class="mh-row">'+f.nick+' · '+f.elo+' ELO <button class="btn btn-ghost btn-sm" onclick="friendRemove(\''+f.nick+'\')">Удалить</button></div>').join('')||'<p>Пока нет друзей</p>');
+ document.getElementById('friendRequests').innerHTML='<h3>Входящие заявки</h3>'+(d.friend_requests.map(n=>'<div class="mh-row">'+n+' <button class="btn btn-primary btn-sm" onclick="friendAccept(\''+n+'\')">Принять</button></div>').join('')||'<p>Нет заявок</p>');
+ document.getElementById('teamsList').innerHTML=d.teams.map(t=>'<h3>'+t.name+'</h3><p>Капитан: '+t.captain+' · Участники: '+t.members.join(', ')+'</p><input id="inviteTarget" placeholder="Ник для приглашения"><button class="btn btn-outline btn-sm" onclick="teamInvite(\''+t.id+'\')">Пригласить</button> <button class="btn btn-ghost btn-sm" onclick="teamLeave()">Покинуть</button>').join('')||'<p>Ты пока не состоишь в команде.</p>';
+ document.getElementById('teamInvites').innerHTML=d.team_invites.map(t=>'<div class="mh-row">Приглашение: '+t.name+' <button class="btn btn-primary btn-sm" onclick="teamAccept(\''+t.id+'\')">Вступить</button></div>').join('');
+ document.getElementById('seasonInfo').innerHTML='<b>'+d.season.name+'</b> · Дивизион: <b>'+d.division+'</b> · Сезонный ELO: '+(d.season_elo||'—');
+}
+async function communityPost(path,data){const nick=getMyNick();const r=await api('POST',path,{nick,...data});toast(r.data.message||r.data.error||(r.ok?'Готово':'Ошибка'));if(r.ok)loadCommunity();return r}
+async function friendRemove(target){communityPost('/api/friends/remove',{target})}
+async function friendAccept(target){communityPost('/api/friends/accept',{target})}
+async function teamInvite(team_id){communityPost('/api/teams/invite',{team_id,target:document.getElementById('inviteTarget').value})}
+async function teamAccept(team_id){communityPost('/api/teams/accept',{team_id})}
+async function teamLeave(){communityPost('/api/teams/leave',{})}
+document.getElementById('friendSend').onclick=()=>communityPost('/api/friends/request',{target:document.getElementById('friendNick').value});
+document.getElementById('teamCreate').onclick=()=>communityPost('/api/teams/create',{name:document.getElementById('teamName').value});
+document.getElementById('reportSend').onclick=()=>communityPost('/api/reports/create',{target:document.getElementById('reportNick').value,category:document.getElementById('reportCategory').value,details:document.getElementById('reportDetails').value});
+document.getElementById('adminLoad').onclick=async()=>{const key=document.getElementById('adminKey').value;const r=await api('GET','/api/admin?key='+encodeURIComponent(key));const d=r.data;if(!r.ok){toast(d.error||'Нет доступа');return}document.getElementById('adminPanel').innerHTML='<h3>Игроки ('+d.players.length+')</h3>'+d.players.map(p=>'<div class="mh-row">'+p.nick+' · '+p.elo+' ELO <button class="btn btn-outline btn-sm" onclick="adminBan(\''+p.nick+'\')">Бан</button></div>').join('')+'<h3>Жалобы ('+d.reports.length+')</h3>'+d.reports.map(x=>'<div class="mh-row">'+x.id+': '+x.from+' → '+x.target+' · '+x.category+' · '+x.status+' <button class="btn btn-ghost btn-sm" onclick="adminResolve(\''+x.id+'\')">Закрыть</button></div>').join('')+`<h3>Спорные матчи (${(d.disputed_matches||[]).length})</h3>`+(d.disputed_matches||[]).map(m=>'<div class="mh-row">'+m.id+' · '+m.map+' · '+Object.keys(m.submissions||{}).join(' vs ')+' <a target="_blank" href="'+(m.submissions?.a?.image||'#')+'">Скрин A</a> <a target="_blank" href="'+(m.submissions?.b?.image||'#')+'">Скрин B</a> <button class="btn btn-primary btn-sm" onclick="adminResolveMatch(\''+m.id+'\')">Решить спор</button></div>').join('')+'<h3>Активные баны</h3>'+Object.values(d.bans).map(b=>'<div class="mh-row">'+b.nick+' · '+b.reason+' <button class="btn btn-ghost btn-sm" onclick="adminUnban(\''+b.nick+'\')">Разбанить</button></div>').join('')+'<h3>Новый сезон</h3><input id="newSeasonName" placeholder="Название сезона"><button class="btn btn-primary btn-sm" onclick="adminSeason()">Начать сезон</button>';window._adminKey=key};
+async function adminResolveMatch(match_id){
+  const a=prompt('Подтверждённый счёт Team A');if(a===null)return;
+  const b=prompt('Подтверждённый счёт Team B');if(b===null)return;
+  const r=await api('POST','/api/admin/match/resolve',{key:window._adminKey,match_id,score_a:a,score_b:b});
+  toast(r.data.error||(r.ok?'Результат матча подтверждён':'Ошибка'));
+  if(r.ok)document.getElementById('adminLoad').click();
+}
+async function adminBan(target){const reason=prompt('Причина блокировки');if(reason===null)return;const hours=Number(prompt('Длительность в часах (0 — навсегда)','24')||24);const r=await api('POST','/api/admin/ban',{key:window._adminKey,target,reason,hours});toast(r.data.error||'Игрок заблокирован')}
+async function adminUnban(target){const r=await api('POST','/api/admin/unban',{key:window._adminKey,target});toast(r.data.error||'Блокировка снята');document.getElementById('adminLoad').click()}
+async function adminResolve(report_id){const r=await api('POST','/api/admin/report/resolve',{key:window._adminKey,report_id,resolution:'Рассмотрено администрацией'});toast(r.data.error||'Жалоба закрыта');document.getElementById('adminLoad').click()}
+async function adminSeason(){const name=document.getElementById('newSeasonName').value;const r=await api('POST','/api/admin/season',{key:window._adminKey,name});toast(r.data.error||'Новый сезон запущен');loadCommunity()}
+
+/* AUTH */
+
+/* FACEIT-like level bands (client mirror) */
+const LEVEL_BANDS=[[1,100,500],[2,501,750],[3,751,900],[4,901,1050],[5,1051,1200],[6,1201,1350],[7,1351,1530],[8,1531,1750],[9,1751,2000],[10,2001,99999]];
+function eloToLevel(elo){elo=Math.max(100,+elo||1000);for(const[l,lo,hi]of LEVEL_BANDS){if(elo>=lo&&elo<=hi)return l}return 10}
+function levelProgress(elo){
+  elo=Math.max(100,+elo||1000);const lvl=eloToLevel(elo);
+  let lo=100,hi=500;for(const[l,a,b]of LEVEL_BANDS){if(l===lvl){lo=a;hi=b;break}}
+  if(lvl>=10)return{level:10,elo,pct:100,need:0};
+  const span=Math.max(1,hi-lo+1);
+  return{level:lvl,elo,pct:Math.min(100,Math.max(0,Math.round((elo-lo)/span*100))),need:Math.max(0,hi+1-elo)};
+}
+function applyUserStats(u){
+  if(u?.standknife_id!==undefined){const pid=document.getElementById('profStandKnifeId');if(pid)pid.textContent='StandKnife ID: '+(u.standknife_id||'не указан');const inp=document.getElementById('standKnifeIdInput');if(inp&&document.activeElement!==inp)inp.value=u.standknife_id||'';}
+  if(u?.avatar_url)applyProfileAvatar(u.avatar_url,u.nick||getMyNick());
+  if(!u)return;
+  const elo=u.elo??1000;
+  const prog=levelProgress(elo);
+  const lvl=u.level??prog.level;
+  const pct=u.level_pct??prog.pct;
+  const need=u.level_need??prog.need;
+  const kd=u.kd??1;
+  const hs=u.hs??40;
+  const wins=u.wins??0,losses=u.losses??0;
+  const matches=wins+losses;
+  const wr=matches?Math.round(wins/matches*100)+'%':'—';
+  const needTxt=lvl>=10?'Max level':('до Level '+(lvl+1)+' · '+need+' ELO');
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  const setW=(id,v)=>{const el=document.getElementById(id);if(el)el.style.width=v};
+  set('homeLvl',lvl);set('homeElo',elo+' ELO');set('homeLvlSub','Level '+lvl);
+  setW('homeBar',pct+'%');set('homeNeed',needTxt);
+  set('homeKd',Number(kd).toFixed(2));set('homeWr',wr);set('homeHs',Math.round(hs)+'%');
+  set('playElo',elo+' ELO · Level '+lvl);
+  set('profElo',elo+' ELO');set('profMatches',matches+' матчей');set('profWl',(u.wl||(wins+'-'+losses)));
+  set('profLvl','Level '+lvl);setW('profBar',pct+'%');set('profNeed',needTxt);
+  set('profLvlBadge',lvl);
+  set('stKd',Number(kd).toFixed(2));set('stWr',wr);set('stHs',Math.round(hs)+'%');
+  set('stWins',wins);set('stLoss',losses);set('stLvl',lvl);
+  // session cache
+  const s=getSession();
+  if(s){s.elo=elo;s.level=lvl;s.wins=wins;s.losses=losses;s.kd=kd;s.hs=hs;if(u.history)s.history=u.history;if(u.standknife_id)s.standknife_id=u.standknife_id;if(u.avatar_url)s.avatar_url=u.avatar_url;localStorage.setItem(SESSION_KEY,JSON.stringify(s))}
+  if(u.history && u.history.length) renderMatchHistory(u.history);
+}
+async function refreshMyStats(){
+  const nick=getMyNick();
+  if(!nick){
+    applyUserStats({elo:1000,level:4,level_pct:60,level_need:51,kd:1,hs:40,wins:0,losses:0,wl:'0-0'});
+    return;
+  }
+  try{
+    const r=await fetch('/api/me?nick='+encodeURIComponent(nick)+'&token='+encodeURIComponent(getSession()?.token||''));
+    if(!r.ok)return;
+    const u=await r.json();
+    applyUserStats(u);
+  }catch{}
+}
+const refreshMeStats = refreshMyStats;
+
+
+const SESSION_KEY='skfaceit_session';
+function getSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}}
+function setSession(user){
+  if(user)localStorage.setItem(SESSION_KEY,JSON.stringify({nick:user.nick,email:user.email,token:user.session_token||user.token||null,standknife_id:user.standknife_id||'',avatar_url:user.avatar_url||''}));
+  else localStorage.removeItem(SESSION_KEY);
+  if(user)ensureAuth();
+}
+function openAuth(tab){document.getElementById('authModal').classList.add('open');switchAuthTab(tab||'login');clearAuthErrors();document.getElementById('authSuccess').classList.remove('show')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active',t.dataset.auth===tab));
+  document.getElementById('formLogin').classList.toggle('hidden',tab!=='login');
+  document.getElementById('formRegister').classList.toggle('hidden',tab!=='register');
+  document.getElementById('authTitle').textContent=tab==='login'?'Вход':'Регистрация';
+  clearAuthErrors();
+}
+function clearAuthErrors(){document.querySelectorAll('.ferr').forEach(e=>{e.classList.remove('show');e.textContent=''})}
+function showErr(id,msg){const el=document.getElementById(id);if(!el)return;el.textContent=msg;el.classList.add('show')}
+function showSuccess(msg){const s=document.getElementById('authSuccess');s.textContent=msg;s.classList.add('show')}
+
+document.getElementById('btnLogin').onclick=()=>openAuth('login');
+document.getElementById('btnRegister').onclick=()=>openAuth('register');
+document.getElementById('authClose').onclick=closeAuth;
+document.getElementById('authModal').onclick=e=>{if(e.target.id==='authModal')closeAuth()};
+document.querySelectorAll('.auth-tab').forEach(t=>t.onclick=()=>switchAuthTab(t.dataset.auth));
+document.getElementById('switchToReg').onclick=()=>switchAuthTab('register');
+document.getElementById('switchToLogin').onclick=()=>switchAuthTab('login');
+
+document.getElementById('formRegister').onsubmit=async e=>{
+  e.preventDefault();clearAuthErrors();
+  const nick=document.getElementById('regNick').value.trim();
+  const email=document.getElementById('regEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('regPass').value;
+  const pass2=document.getElementById('regPass2').value;
+  if(nick.length<3||nick.length>16){showErr('regNickErr','Никнейм 3–16 символов');return}
+  if(pass.length<6){showErr('regPassErr','Пароль минимум 6 символов');return}
+  if(pass!==pass2){showErr('regPass2Err','Пароли не совпадают');return}
+  const btn=e.target.querySelector('button[type=submit]');
+  if(btn){btn.disabled=true;btn.textContent='Создание...'}
+  try{
+    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,email,password:pass})});
+    let data={};
+    try{data=await r.json()}catch{data={error:'Сервер вернул не JSON'}}
+    if(!r.ok){
+      const msg=data.error||('Ошибка '+r.status);
+      if(/почт|email/i.test(msg))showErr('regEmailErr',msg);
+      else if(/ник/i.test(msg))showErr('regNickErr',msg);
+      else if(/парол/i.test(msg))showErr('regPassErr',msg);
+      else showErr('regNickErr',msg);
+      return;
+    }
+    // Auto-confirmed (no SMTP) — login right away
+    if(data.auto_confirmed || data.need_confirm===false){
+      showSuccess('Аккаунт создан! Входим...');
+      try{
+        const lr=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login:email,password:pass})});
+        const ld=await lr.json();
+        if(lr.ok){
+          setSession({nick:ld.nick,email:ld.email,session_token:ld.session_token,elo:ld.elo,level:ld.level,wins:ld.wins,losses:ld.losses,kd:ld.kd,hs:ld.hs,history:ld.history||[]});
+          closeAuth();updateAuthUI();applyUserStats(ld);
+          if(typeof loadLeaderboard==='function')loadLeaderboard();
+          if(typeof toast==='function')toast('Добро пожаловать, '+ld.nick+'!');
+          return;
+        }
+      }catch{}
+      showSuccess('Аккаунт создан. Теперь войди.');
+      switchAuthTab('login');
+      document.getElementById('loginUser').value=email;
+      return;
+    }
+    showSuccess(data.message||'Проверь почту и подтверди аккаунт.');
+    if(data.dev_token){
+      showSuccess('Подтверди аккаунт для теста:');
+      const box=document.getElementById('authSuccess');
+      const a=document.createElement('div');a.style.marginTop='10px';
+      a.innerHTML='<button type="button" class="btn btn-primary btn-sm" id="devConfirm">Подтвердить сейчас</button>';
+      box.appendChild(a);
+      document.getElementById('devConfirm').onclick=async()=>{
+        try{
+          const cr=await fetch('/api/confirm?token='+encodeURIComponent(data.dev_token));
+          const cd=await cr.json();
+          if(cr.ok){
+            showSuccess('Почта подтверждена! Входим...');
+            const lr=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login:email,password:pass})});
+            const ld=await lr.json();
+            if(lr.ok){
+              setSession({nick:ld.nick,email:ld.email,session_token:ld.session_token,elo:ld.elo,level:ld.level,wins:ld.wins,losses:ld.losses,kd:ld.kd,hs:ld.hs});
+              closeAuth();updateAuthUI();applyUserStats(ld);
+              if(typeof loadLeaderboard==='function')loadLeaderboard();
+            }else{showSuccess('Подтверждено. Войди.');switchAuthTab('login')}
+          }else showErr('regEmailErr',cd.error||'Ошибка');
+        }catch{showErr('regEmailErr','Нет связи с сервером')}
+      };
+    }
+  }catch(err){
+    console.error(err);
+    showErr('regNickErr','Нет связи с сервером. Запущен ли python server.py?');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Создать аккаунт'}
+  }
+};
+
+document.getElementById('formLogin').onsubmit=async e=>{
+  e.preventDefault();clearAuthErrors();
+  const login=document.getElementById('loginUser').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  if(!login||!pass){showErr('loginPassErr','Введи логин и пароль');return}
+  const btn=e.target.querySelector('button[type=submit]');
+  if(btn){btn.disabled=true;btn.textContent='Вход...'}
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login,password:pass})});
+    let data={};
+    try{data=await r.json()}catch{data={error:'Сервер вернул не JSON'}}
+    if(!r.ok){
+      showErr('loginPassErr',data.error||('Ошибка '+r.status));
+      return;
+    }
+    setSession({nick:data.nick,email:data.email,session_token:data.session_token,elo:data.elo,level:data.level,wins:data.wins,losses:data.losses,kd:data.kd,hs:data.hs,history:data.history||[]});
+    closeAuth();updateAuthUI();applyUserStats(data);
+    if(typeof loadLeaderboard==='function')loadLeaderboard();
+    if(typeof toast==='function')toast('С возвращением, '+data.nick+'!');
+  }catch(err){
+    console.error(err);
+    showErr('loginPassErr','Нет связи с сервером. Запущен ли python server.py?');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Войти'}
+  }
+};
+
+document.getElementById('btnLogout').onclick=()=>{api('POST','/api/logout',{});setSession(null);closeUserMenu();updateAuthUI();go('home')};
+document.getElementById('userChip').onclick=e=>{e.stopPropagation();document.getElementById('userMenu').classList.toggle('open')};
+function closeUserMenu(){document.getElementById('userMenu').classList.remove('open')}
+document.addEventListener('click',closeUserMenu);
+
+function applyProfileAvatar(url, nick){
+  const el=document.getElementById('profAv'); if(!el)return;
+  if(url){el.innerHTML=`<img src="${url}" alt="Аватар ${String(nick||'').replace(/[<>&\"']/g,'')}" onerror="this.remove()">`;}
+  else el.textContent=nick?nick.slice(0,2).toUpperCase():'?';
+}
+async function uploadCustomAvatar(file){
+  if(!file)return;
+  const session=getSession();
+  if(!session?.token){toast('Войди в аккаунт, чтобы изменить аватар');return;}
+  if(file.size>2*1024*1024){toast('Максимальный размер — 2 МБ');return;}
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    const r=await api('POST','/api/avatar',{image:String(reader.result)});
+    if(!r.ok){toast(r.data.error||'Не удалось загрузить аватар');return;}
+    applyProfileAvatar(r.data.avatar_url,session.nick);
+    toast('Аватар обновлён');
+  };
+  reader.onerror=()=>toast('Не удалось прочитать файл');
+  reader.readAsDataURL(file);
+}
+document.getElementById('customAvatarFile')?.addEventListener('change',e=>{uploadCustomAvatar(e.target.files?.[0]);e.target.value=''});
+document.getElementById('saveStandKnifeId')?.addEventListener('click',async()=>{
+  const input=document.getElementById('standKnifeIdInput');
+  const value=(input?.value||'').trim();
+  if(!getSession()?.token){toast('Войди в аккаунт');return;}
+  const r=await api('POST','/api/standknife-id',{standknife_id:value});
+  if(!r.ok){toast(r.data.error||'Не удалось сохранить ID');return;}
+  const label=document.getElementById('profStandKnifeId');if(label)label.textContent='StandKnife ID: '+(value||'не указан');
+  const session=getSession();if(session){session.standknife_id=value;localStorage.setItem(SESSION_KEY,JSON.stringify(session));}
+  toast('StandKnife ID сохранён');
+});
+
+function updateAuthUI(){
+  const session=getSession();
+  const guest=document.getElementById('headerActions');
+  const userEl=document.getElementById('headerUser');
+  const nick=session?session.nick:null;
+  if(session){
+    guest.classList.add('hidden');userEl.classList.remove('hidden');
+    document.getElementById('userName').textContent=nick;
+    document.getElementById('userAv').textContent=nick.slice(0,2).toUpperCase();
+  }else{guest.classList.remove('hidden');userEl.classList.add('hidden')}
+  const partyNick=document.getElementById('partyNick');
+  const partyAv=document.getElementById('partyAv');
+  if(partyNick)partyNick.textContent=nick||'—';
+  if(partyAv)partyAv.textContent=nick?nick.slice(0,2).toUpperCase():'?';
+  const ph=document.getElementById('profName');if(ph)ph.textContent=nick||'Guest';
+  applyProfileAvatar(session?.avatar_url||'',nick);
+  const pid=document.getElementById('profStandKnifeId');if(pid)pid.textContent='StandKnife ID: '+(session?.standknife_id||'не указан');
+  if(nick){ensureAuth();refreshMyStats()}else applyUserStats({elo:1000,level:4,level_pct:60,level_need:51,kd:1,hs:40,wins:0,losses:0,wl:'0-0'});
+}
+
+(async function handleConfirmLink(){
+  const params=new URLSearchParams(location.search);
+  const token=params.get('confirm');if(!token)return;
+  try{
+    const r=await fetch('/api/confirm?token='+encodeURIComponent(token));
+    const data=await r.json();
+    history.replaceState({},'','/');
+    openAuth('login');
+    if(r.ok)showSuccess('Почта подтверждена! Войди: '+(data.nick||''));
+    else showErr('loginPassErr',data.error||'Ссылка недействительна');
+  }catch{openAuth('login');showErr('loginPassErr','Не удалось подтвердить')}
+})();
+
+updateAuthUI();
+refreshMyStats();
+pollInt=setInterval(poll,1000);
+poll();
+
+/* Ripple + micro interactions */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.btn-primary');
+  if(!btn)return;
+  const r=document.createElement('span');
+  const rect=btn.getBoundingClientRect();
+  const size=Math.max(rect.width,rect.height);
+  r.style.cssText=`position:absolute;width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;background:rgba(255,255,255,.25);border-radius:50%;transform:scale(0);pointer-events:none;animation:ripple .5s ease-out forwards`;
+  if(getComputedStyle(btn).position==='static')btn.style.position='relative';
+  btn.style.overflow='hidden';
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),500);
+});
+
+
+/* ===== ALL BUTTONS WORK ===== */
+function toast(msg, ms=2200){
+  const t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent=msg;
+  t.style.opacity='1';
+  t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(window._toastT);
+  window._toastT=setTimeout(()=>{
+    t.style.opacity='0';
+    t.style.transform='translateX(-50%) translateY(80px)';
+  },ms);
+}
+
+function openAppModal(title, bodyHtml, actions){
+  document.getElementById('appModalTitle').textContent=title;
+  document.getElementById('appModalBody').innerHTML=bodyHtml;
+  const act=document.getElementById('appModalActions');
+  act.innerHTML='';
+  (actions||[{label:'OK',primary:true,fn:closeAppModal}]).forEach(a=>{
+    const b=document.createElement('button');
+    b.className='btn '+(a.primary?'btn-primary':'btn-outline');
+    b.textContent=a.label;
+    b.onclick=()=>{if(a.fn)a.fn();else closeAppModal()};
+    act.appendChild(b);
+  });
+  document.getElementById('appModal').classList.add('open');
+}
+function closeAppModal(){document.getElementById('appModal').classList.remove('open')}
+document.getElementById('appModalClose').onclick=closeAppModal;
+document.getElementById('appModal').onclick=e=>{if(e.target.id==='appModal')closeAppModal()};
+
+// Footer / support links
+document.querySelectorAll('.footer-cols a').forEach(a=>{
+  a.onclick=e=>{
+    e.preventDefault();
+    const t=a.textContent.trim();
+    if(t==='FAQ'){
+      openAppModal('FAQ',`
+        <p><strong>Как начать играть?</strong><br>Зарегистрируйся, подтверди почту, открой «Играть» и нажми «Найти матч».</p>
+        <p style="margin-top:10px"><strong>Почему не находится матч?</strong><br>Нужен второй игрок онлайн (или зайди с другого устройства).</p>
+        <p style="margin-top:10px"><strong>Как работает ELO?</strong><br>Победа повышает рейтинг, поражение понижает. Уровень растёт с опытом.</p>
+        <p style="margin-top:10px"><strong>Античит?</strong><br>В прототипе — заглушка. В проде будет серверная проверка.</p>
+      `);
+    } else if(t==='Discord'){
+      openAppModal('Discord','Сообщество SKFACEIT (прототип).<br><br>Ссылка-заглушка: <span style="color:var(--orange)">discord.gg/skfaceit</span>',[
+        {label:'Скопировать',primary:true,fn:()=>{navigator.clipboard.writeText('https://discord.gg/skfaceit').then(()=>toast('Ссылка скопирована')).catch(()=>toast('discord.gg/skfaceit'));closeAppModal()}},
+        {label:'Закрыть',fn:closeAppModal}
+      ]);
+    } else if(t==='Terms'||t==='Условия'){
+      openAppModal('Условия использования',`
+        <p>1. Платформа SKFACEIT предоставляется «как есть» (прототип).</p>
+        <p style="margin-top:8px">2. Один email — один аккаунт. Мультиаккаунты запрещены.</p>
+        <p style="margin-top:8px">3. Читы, оскорбления и саботаж матчей — бан.</p>
+        <p style="margin-top:8px">4. Продолжая пользоваться сайтом, вы соглашаетесь с этими правилами.</p>
+      `);
+    } else if(t==='Privacy'||t==='Приватность'){
+      openAppModal('Политика приватности',`
+        <p>Мы храним ник, email и хеш пароля на сервере.</p>
+        <p style="margin-top:8px">Пароли не хранятся в открытом виде (PBKDF2).</p>
+        <p style="margin-top:8px">Данные матчей и статистики используются только внутри платформы.</p>
+        <p style="margin-top:8px">Прототип: не передавайте реальные чувствительные данные.</p>
+      `);
+    } else if(t==='Играть'){go('play')}
+    else if(t==='Профиль'){go('profile')}
+  };
+});
+
+// Profile: Invite + Compare
+document.querySelectorAll('.prof-actions .btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const txt=btn.textContent.trim();
+    const nick=getMyNick()||'Guest';
+    if(txt==='Пригласить'){
+      const link=location.origin+'/?invite='+encodeURIComponent(nick);
+      openAppModal('Пригласить в команду',`
+        <p>Отправь ссылку другу:</p>
+        <p style="margin-top:10px;padding:10px;background:var(--bg);border-radius:6px;word-break:break-all;color:var(--txt);font-size:.82rem">${link}</p>
+      `,[
+        {label:'Скопировать',primary:true,fn:()=>{navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована')).catch(()=>toast(link));closeAppModal()}},
+        {label:'Закрыть',fn:closeAppModal}
+      ]);
+    } else if(txt==='Сравнить'){
+      openAppModal('Сравнить игроков',`
+        <p>Введи ник соперника для сравнения (прототип):</p>
+        <input id="cmpNick" type="text" placeholder="NightOwl" style="width:100%;margin-top:10px;padding:9px 11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--txt)">
+        <div id="cmpResult" style="margin-top:12px"></div>
+      `,[
+        {label:'Сравнить',primary:true,fn:()=>{
+          const other=(document.getElementById('cmpNick').value||'').trim()||'NightOwl';
+          const me=getMyNick()||'You';const ss=getSession()||{};const meElo=ss.elo||1000;const meKd=ss.kd||1;const meW=ss.wins||0;const meL=ss.losses||0;const meWr=(meW+meL)?Math.round(meW/(meW+meL)*100)+'%':'—';
+          document.getElementById('cmpResult').innerHTML=`
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+              <div style="background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--line)">
+                <div style="font-weight:800;color:var(--orange)">${me}</div>
+                <div style="margin-top:8px;font-size:.85rem;color:var(--txt)">ELO ${meElo}<br>K/D ${Number(meKd).toFixed(2)}<br>WR ${meWr}</div>
+              </div>
+              <div style="background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--line)">
+                <div style="font-weight:800">${other}</div>
+                <div style="margin-top:8px;font-size:.85rem;color:var(--txt)">ELO 2791<br>K/D 1.38<br>WR 71%</div>
+              </div>
+            </div>`;
+        }},
+        {label:'Закрыть',fn:closeAppModal}
+      ]);
+    }
+  };
+});
+
+// Party invite button
+document.querySelectorAll('.party-block .btn').forEach(btn=>{
+  btn.onclick=()=>{
+    if(!getSession()){openAuth('login');return}
+    const nick=getMyNick();
+    const link=location.origin+'/?party='+encodeURIComponent(nick);
+    openAppModal('Пригласить в пати',`
+      <p>Ссылка-приглашение в пати:</p>
+      <p style="margin-top:10px;padding:10px;background:var(--bg);border-radius:6px;word-break:break-all;color:var(--txt);font-size:.82rem">${link}</p>
+      <p style="margin-top:10px;font-size:.8rem">В прототипе пати локальное. Друг может зарегистрироваться и зайти в очередь.</p>
+    `,[
+      {label:'Скопировать',primary:true,fn:()=>{navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));closeAppModal()}},
+      {label:'Закрыть',fn:closeAppModal}
+    ]);
+  };
+});
+
+// Empty party slots
+document.querySelectorAll('.party-slot.empty').forEach(slot=>{
+  slot.onclick=()=>{
+    if(!getSession()){openAuth('login');toast('Сначала войди');return}
+    document.querySelector('.party-block .btn')?.click();
+  };
+  slot.style.cursor='pointer';
+});
+
+// Settings persistence
+(function initSettings(){
+  const KEY='skfaceit_settings';
+  let cfg={region:'Europe',tick:'128 tick',mic:true,maps:{}};
+  try{cfg={...cfg,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+  const regionSel=document.querySelector('.settings-side select');
+  const tickSel=document.querySelectorAll('.settings-side select')[1];
+  const mic=document.querySelector('.toggle-row input');
+  const mapInputs=[...document.querySelectorAll('.map-list input')];
+  if(regionSel&&cfg.region)regionSel.value=cfg.region;
+  if(tickSel&&cfg.tick)tickSel.value=cfg.tick;
+  if(mic)mic.checked=cfg.mic!==false;
+  mapInputs.forEach(inp=>{
+    const name=inp.parentElement.textContent.trim();
+    if(cfg.maps&&name in cfg.maps)inp.checked=!!cfg.maps[name];
+  });
+  function save(){
+    const maps={};
+    mapInputs.forEach(inp=>{maps[inp.parentElement.textContent.trim()]=inp.checked});
+    const next={region:regionSel?.value,tick:tickSel?.value,mic:!!mic?.checked,maps};
+    localStorage.setItem(KEY,JSON.stringify(next));
+    toast('Настройки сохранены',1200);
+  }
+  regionSel?.addEventListener('change',save);
+  tickSel?.addEventListener('change',save);
+  mic?.addEventListener('change',save);
+  mapInputs.forEach(inp=>inp.addEventListener('change',()=>{
+    const checked=mapInputs.filter(i=>i.checked).length;
+    if(checked<1){inp.checked=true;toast('Нужна хотя бы 1 карта');return}
+    save();
+  }));
+})();
+
+// Leaderboard region tabs — fake filter flash
+document.querySelectorAll('#rankings .tab').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('#rankings .tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const body=document.getElementById('lbBody');
+    body.style.opacity='0.3';
+    setTimeout(()=>{body.style.opacity='1';toast('Регион: '+tab.textContent);loadLeaderboard()},150);
+  };
+});
+
+// Invite / party deep links
+(function handleInviteParams(){
+  const p=new URLSearchParams(location.search);
+  const inv=p.get('invite')||p.get('party');
+  if(!inv)return;
+  history.replaceState({},'','/');
+  setTimeout(()=>{
+    openAppModal('Приглашение',`
+      <p>Тебя пригласил <strong style="color:var(--txt)">${inv}</strong>.</p>
+      <p style="margin-top:8px">Зарегистрируйся / войди и нажми «Найти матч», чтобы сыграть вместе.</p>
+    `,[
+      {label:'Играть',primary:true,fn:()=>{closeAppModal();if(!getSession())openAuth('register');else go('play')}},
+      {label:'Позже',fn:closeAppModal}
+    ]);
+  },400);
+})();
+
+// Make logo always home
+document.querySelectorAll('.logo').forEach(l=>{
+  l.onclick=e=>{e.preventDefault();go('home')};
+});
+
+console.log('[SKFACEIT] all controls wired');
+
+</script>
+</body>
+</html>
